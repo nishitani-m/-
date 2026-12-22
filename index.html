@@ -1,11 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b35">
+  <title>SKYBOUND - 横スクロールアクション</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
 </head>
 <body>
-    ようこそ
+  <main class="game-shell">
+    <header class="game-header">
+      <div>
+        <p class="eyebrow">A TINY SIDE-SCROLLING ADVENTURE</p>
+        <h1>SKYBOUND <span>冒険のはじまり</span></h1>
+      </div>
+      <div class="hud" aria-live="polite">
+        <div class="hud-item"><span>COINS</span><strong id="coin-count">0 / 0</strong></div>
+        <div class="hud-item"><span>LIVES</span><strong id="life-count">♥ ♥ ♥</strong></div>
+      </div>
+    </header>
+
+    <section class="game-frame" aria-label="横スクロールアクションゲーム">
+      <canvas id="game" width="960" height="540" aria-label="プレイヤーを操作してゴールを目指すゲーム"></canvas>
+      <div id="message" class="message" hidden>
+        <div class="message-card">
+          <p class="eyebrow">ADVENTURE COMPLETE</p>
+          <h2 id="message-title">ゴール！</h2>
+          <p id="message-copy"></p>
+          <button id="restart" type="button">もう一度プレイ</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="game-footer">
+      <p>コインを集めて、旗のあるゴールへ！</p>
+      <div class="keyboard-hint" aria-label="キーボード操作">
+        <kbd>←</kbd><kbd>→</kbd> 移動 <kbd>Space</kbd> ジャンプ
+      </div>
+    </footer>
+    <div class="touch-controls" aria-label="タッチ操作">
+      <button type="button" data-control="left" aria-label="左へ移動">←</button>
+      <button type="button" data-control="right" aria-label="右へ移動">→</button>
+      <button type="button" data-control="jump" aria-label="ジャンプ">JUMP</button>
+    </div>
+  </main>
 </body>
 </html>
