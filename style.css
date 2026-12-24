@@ -15,6 +15,7 @@
 body {
   min-width: 320px;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   display: grid;
   place-items: center;
@@ -26,7 +27,16 @@ body {
 
 button { font: inherit; }
 
-.game-shell { width: min(100%, 1000px); }
+.game-shell {
+  --viewport-reserve: 200px;
+  width: min(100%, 1000px, calc((100vh - var(--viewport-reserve)) * 1.7778));
+}
+
+@supports (height: 100dvh) {
+  .game-shell {
+    width: min(100%, 1000px, calc((100dvh - var(--viewport-reserve)) * 1.7778));
+  }
+}
 
 .game-header, .game-footer {
   display: flex;
@@ -112,6 +122,7 @@ kbd {
 .touch-controls { display: none; }
 
 @media (max-width: 600px) {
+  .game-shell { --viewport-reserve: 280px; }
   body { padding: 18px 12px; align-items: start; }
   .game-header { align-items: flex-start; flex-direction: column; gap: 11px; }
   .hud { width: 100%; }
