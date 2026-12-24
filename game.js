@@ -144,43 +144,53 @@ function update() {
 
 function drawSky() {
   const sky = ctx.createLinearGradient(0, 0, 0, HEIGHT);
-  sky.addColorStop(0, "#70c9ee");
-  sky.addColorStop(1, "#c5f3ec");
+  sky.addColorStop(0, "#080b25");
+  sky.addColorStop(0.62, "#171342");
+  sky.addColorStop(1, "#34134d");
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
-  ctx.fillStyle = "rgba(255, 255, 255, .55)";
-  for (let i = 0; i < 7; i += 1) {
-    const cloudX = ((i * 183 - cameraX * 0.18) % (WIDTH + 180) + WIDTH + 180) % (WIDTH + 180) - 90;
-    const cloudY = 65 + (i % 3) * 58;
-    ctx.beginPath();
-    ctx.ellipse(cloudX, cloudY, 34, 13, 0, 0, Math.PI * 2);
-    ctx.ellipse(cloudX + 24, cloudY - 7, 23, 17, 0, 0, Math.PI * 2);
-    ctx.ellipse(cloudX + 45, cloudY, 29, 12, 0, 0, Math.PI * 2);
-    ctx.fill();
+  ctx.fillStyle = "#c3fcff";
+  ctx.shadowColor = "#4ceaff";
+  ctx.shadowBlur = 8;
+  for (let i = 0; i < 24; i += 1) {
+    const starX = ((i * 157 - cameraX * 0.08) % (WIDTH + 40) + WIDTH + 40) % (WIDTH + 40) - 20;
+    const starY = 25 + (i * 89) % 270;
+    const size = i % 5 === 0 ? 2 : 1;
+    ctx.fillRect(starX, starY, size, size);
   }
+  ctx.shadowBlur = 0;
 
   for (let i = 0; i < 6; i += 1) {
     const hillX = ((i * 240 - cameraX * 0.32) % (WIDTH + 300) + WIDTH + 300) % (WIDTH + 300) - 150;
-    ctx.fillStyle = i % 2 ? "#83d4c0" : "#70c8b6";
+    ctx.fillStyle = i % 2 ? "#17143d" : "#201442";
+    ctx.strokeStyle = i % 2 ? "#bd48ff" : "#39e9ff";
+    ctx.lineWidth = 2;
+    ctx.shadowColor = ctx.strokeStyle;
+    ctx.shadowBlur = 12;
     ctx.beginPath();
     ctx.moveTo(hillX - 130, 452);
     ctx.quadraticCurveTo(hillX, 245 + (i % 2) * 35, hillX + 150, 452);
     ctx.fill();
+    ctx.stroke();
   }
+  ctx.shadowBlur = 0;
 }
 
 function drawWorld() {
   for (const platform of platforms) {
     const x = platform.x - cameraX;
     if (x > WIDTH || x + platform.width < 0) continue;
-    ctx.fillStyle = "#ad7448";
+    ctx.fillStyle = "#171633";
     ctx.fillRect(x, platform.y, platform.width, HEIGHT - platform.y);
-    ctx.fillStyle = "#55b96e";
-    ctx.fillRect(x, platform.y, platform.width, 10);
-    ctx.fillStyle = "#83dc83";
-    ctx.fillRect(x, platform.y, platform.width, 3);
-    ctx.fillStyle = "rgba(87, 49, 39, .2)";
+    ctx.fillStyle = "#23dff5";
+    ctx.shadowColor = "#23dff5";
+    ctx.shadowBlur = 12;
+    ctx.fillRect(x, platform.y, platform.width, 8);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#c2ffff";
+    ctx.fillRect(x, platform.y, platform.width, 2);
+    ctx.fillStyle = "rgba(160, 91, 255, .48)";
     for (let tile = x + 16; tile < x + platform.width; tile += 34) {
       ctx.fillRect(tile, platform.y + 24, 12, 4);
     }
@@ -191,29 +201,35 @@ function drawWorld() {
     const x = coin.x - cameraX;
     if (x < -20 || x > WIDTH + 20) continue;
     const pulse = Math.sin(animationFrame * 0.08 + coin.x) * 2;
-    ctx.fillStyle = "rgba(255, 193, 64, .25)";
+    ctx.fillStyle = "rgba(255, 48, 210, .3)";
+    ctx.shadowColor = "#ff43d4";
+    ctx.shadowBlur = 15;
     ctx.beginPath();
     ctx.arc(x, coin.y, 13 + pulse, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#ffd45c";
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#ff59d7";
     ctx.beginPath();
     ctx.ellipse(x, coin.y, 7 + pulse * 0.25, 10, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#fff0a8";
+    ctx.fillStyle = "#fff0ff";
     ctx.fillRect(x - 2, coin.y - 6, 2, 5);
   }
 
   const goalX = 2990 - cameraX;
-  ctx.fillStyle = "#fff3ce";
+  ctx.fillStyle = "#d7fcff";
+  ctx.shadowColor = "#45edff";
+  ctx.shadowBlur = 12;
   ctx.fillRect(goalX, 278, 6, 174);
-  ctx.fillStyle = "#ff7287";
+  ctx.fillStyle = "#ff43d4";
   ctx.beginPath();
   ctx.moveTo(goalX + 6, 280);
   ctx.lineTo(goalX + 53, 294);
   ctx.lineTo(goalX + 6, 311);
   ctx.closePath();
   ctx.fill();
-  ctx.fillStyle = "#fff3ce";
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "#d7fcff";
   ctx.fillRect(goalX - 8, 448, 22, 5);
 }
 
@@ -223,19 +239,23 @@ function drawPlayer() {
   const running = Math.abs(player.vx) > 0;
   const step = running && player.grounded ? Math.sin(animationFrame * 0.28) * 3 : 0;
 
-  ctx.fillStyle = "rgba(24, 47, 76, .16)";
+  ctx.fillStyle = "rgba(7, 8, 28, .55)";
   ctx.beginPath();
   ctx.ellipse(x + player.width / 2, y + player.height + 3, 17, 5, 0, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = "#f5a45d";
+  ctx.fillStyle = "#18e3f5";
+  ctx.shadowColor = "#20eaff";
+  ctx.shadowBlur = 12;
   ctx.fillRect(x + 4, y + 14, 20, 23);
-  ctx.fillStyle = "#ffcf81";
+  ctx.fillStyle = "#b8fbff";
   ctx.fillRect(x + 5, y + 3, 19, 17);
-  ctx.fillStyle = "#e87469";
+  ctx.fillStyle = "#ff4dcc";
   ctx.fillRect(x + 2, y + 1, 25, 7);
   ctx.fillRect(x + 6, y - 3, 15, 6);
-  ctx.fillStyle = "#283657";
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "#171342";
   ctx.fillRect(x + 17, y + 9, 3, 4);
+  ctx.fillStyle = "#a7faff";
   ctx.fillRect(x + 3, y + 36, 10, 4 + Math.max(0, step));
   ctx.fillRect(x + 16, y + 36, 10, 4 + Math.max(0, -step));
 }
