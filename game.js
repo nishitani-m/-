@@ -144,12 +144,23 @@ function update() {
 
 function drawSky() {
   const sky = ctx.createLinearGradient(0, 0, 0, HEIGHT);
-  sky.addColorStop(0, "#70c9ee");
-  sky.addColorStop(1, "#c5f3ec");
+  sky.addColorStop(0, "#3455a4");
+  sky.addColorStop(0.62, "#efa66b");
+  sky.addColorStop(1, "#f78d64");
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
-  ctx.fillStyle = "rgba(255, 255, 255, .55)";
+  const sunX = 700 - cameraX * 0.04;
+  const sunY = 244;
+  ctx.fillStyle = "#ffd166";
+  for (const [offset, width] of [[0, 32], [8, 48], [16, 64], [24, 72], [32, 72], [40, 64], [48, 48], [56, 32]]) {
+    ctx.fillRect(sunX + (72 - width) / 2, sunY + offset, width, 8);
+  }
+  ctx.fillStyle = "#efa66b";
+  ctx.fillRect(sunX + 4, sunY + 44, 64, 4);
+  ctx.fillRect(sunX + 12, sunY + 56, 48, 4);
+
+  ctx.fillStyle = "rgba(255, 248, 222, .82)";
   for (let i = 0; i < 7; i += 1) {
     const cloudX = ((i * 183 - cameraX * 0.18) % (WIDTH + 180) + WIDTH + 180) % (WIDTH + 180) - 90;
     const cloudY = 65 + (i % 3) * 58;
@@ -162,7 +173,7 @@ function drawSky() {
 
   for (let i = 0; i < 6; i += 1) {
     const hillX = ((i * 240 - cameraX * 0.32) % (WIDTH + 300) + WIDTH + 300) % (WIDTH + 300) - 150;
-    ctx.fillStyle = i % 2 ? "#83d4c0" : "#70c8b6";
+    ctx.fillStyle = i % 2 ? "#338b79" : "#287765";
     ctx.beginPath();
     ctx.moveTo(hillX - 130, 452);
     ctx.quadraticCurveTo(hillX, 245 + (i % 2) * 35, hillX + 150, 452);
